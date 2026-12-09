@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NearSense Settings</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="desktop" aria-hidden="true">
+      <img class="desktop-wallpaper" src="./assets/wallpaper.jpg" alt="" />
+    </div>
+
+    <main class="settings-window" role="dialog" aria-labelledby="settings-title">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1 id="settings-title" class="sidebar-title">Settings</h1>
+          <button type="button" class="nav-menu-btn" aria-label="Collapse navigation" tabindex="-1">
+            <img src="./assets/nav-menu.svg" width="24" height="28" alt="" />
+          </button>
+        </div>
+        <nav class="sidebar-nav" aria-label="Settings sections">
+          <button type="button" class="nav-item" tabindex="-1">
+            <img src="./assets/icon-account.svg" width="24" height="24" alt="" />
+            <span>Account</span>
+          </button>
+          <button type="button" class="nav-item" tabindex="-1">
+            <img src="./assets/icon-customize.svg" width="24" height="24" alt="" />
+            <span>Customize</span>
+          </button>
+          <button type="button" class="nav-item" tabindex="-1">
+            <img src="./assets/icon-permissions.svg" width="24" height="24" alt="" />
+            <span>Permissions</span>
+          </button>
+          <button type="button" class="nav-item" tabindex="-1">
+            <img src="./assets/icon-services.svg" width="24" height="24" alt="" />
+            <span>Services</span>
+          </button>
+          <button type="button" class="nav-item is-active" aria-current="page">
+            <img src="./assets/icon-nearsense.svg" width="24" height="24" alt="" />
+            <span>NearSense</span>
+          </button>
+          <button type="button" class="nav-item" tabindex="-1">
+            <img src="./assets/icon-about.svg" width="24" height="24" alt="" />
+            <span>About</span>
+          </button>
+          <button type="button" class="nav-item" tabindex="-1">
+            <img src="./assets/icon-help.svg" width="24" height="24" alt="" />
+            <span>Help</span>
+          </button>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <header class="content-header">
+          <h2 class="content-title">NearSense</h2>
+          <div class="window-controls" aria-hidden="true">
+            <span class="window-control">&#xE921;</span>
+            <span class="window-control">&#xE8BB;</span>
+          </div>
+        </header>
+
+        <div class="content-body">
+          <!-- Discover nearby devices -->
+          <div class="settings-card settings-card--compact">
+            <div class="settings-row">
+              <div class="settings-copy">
+                <div class="settings-label">Discover nearby devices</div>
+                <p class="settings-desc">
+                  NearSense lets you connect to nearby devices and manage your
+                  visibility to others
+                </p>
+              </div>
+              <button
+                type="button"
+                class="toggle"
+                id="toggle-discover"
+                role="switch"
+                aria-checked="false"
+                aria-label="Discover nearby devices"
+              >
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- My visibility (+ Increase visibility when on) -->
+          <div class="settings-card" id="visibility-card">
+            <div class="settings-row">
+              <div class="settings-copy">
+                <div class="settings-label">My visibility</div>
+                <p class="settings-desc" id="visibility-desc">
+                  This device is not visible to other HP &amp; Poly devices
+                </p>
+              </div>
+              <button
+                type="button"
+                class="toggle"
+                id="toggle-visibility"
+                role="switch"
+                aria-checked="false"
+                aria-label="My visibility"
+              >
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </button>
+            </div>
+
+            <div class="increase-visibility" id="increase-visibility" aria-hidden="true">
+              <div class="increase-visibility-inner">
+                <div class="card-divider" aria-hidden="true"></div>
+                <div class="settings-row settings-row--increase">
+                  <div class="settings-copy">
+                    <div class="settings-label settings-label--sm">
+                      Increase visibility
+                    </div>
+                    <p class="settings-desc">
+                      Increase your visibility to nearby supported devices for
+                      10 minutes
+                    </p>
+                  </div>
+                  <button type="button" class="btn-enable" id="btn-enable">
+                    Enable
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supported devices -->
+          <div class="settings-card settings-card--devices">
+            <div class="settings-section-label">Supported devices</div>
+
+            <div class="device-row">
+              <div class="device-icon device-icon--hp" aria-hidden="true">
+                <img src="./assets/icon-hp.svg" width="32" height="32" alt="" />
+              </div>
+              <div class="device-copy">
+                <div class="settings-label settings-label--sm">
+                  HP &amp; Poly devices
+                </div>
+                <p class="settings-desc settings-desc--wrap">
+                  Choose which HP and Poly devices can discover you when your
+                  visibility is on.
+                </p>
+              </div>
+              <div class="dropdown" data-dropdown="hp">
+                <button
+                  type="button"
+                  class="dropdown-trigger"
+                  id="dropdown-hp-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-label="HP and Poly devices visibility"
+                >
+                  <span class="dropdown-value" id="dropdown-hp-value"
+                    >Visible to no one</span
+                  >
+                  <span class="dropdown-chevron" aria-hidden="true">
+                    <img src="./assets/chevron.svg" width="12" height="12" alt="" />
+                  </span>
+                </button>
+                <div
+                  class="dropdown-menu"
+                  id="dropdown-hp-menu"
+                  role="listbox"
+                  hidden
+                >
+                  <div class="dropdown-menu-label">Visible to</div>
+                  <button
+                    type="button"
+                    class="dropdown-option"
+                    role="option"
+                    data-value="No one"
+                    aria-selected="true"
+                  >
+                    <span>No one</span>
+                    <img
+                      class="radio-icon"
+                      src="./assets/radio-on.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    class="dropdown-option"
+                    role="option"
+                    data-value="Everyone"
+                    aria-selected="false"
+                  >
+                    <span>Everyone</span>
+                    <img
+                      class="radio-icon"
+                      src="./assets/radio-off.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-divider device-divider" aria-hidden="true"></div>
+
+            <div class="device-row">
+              <div class="device-icon device-icon--qs" aria-hidden="true">
+                <img
+                  src="./assets/icon-quickshare.png"
+                  width="36"
+                  height="36"
+                  alt=""
+                />
+              </div>
+              <div class="device-copy">
+                <div class="settings-label settings-label--sm">Quick Share</div>
+                <p class="settings-desc settings-desc--wrap">
+                  Choose which Android devices can discover you when your
+                  visibility is on.
+                </p>
+              </div>
+              <div class="dropdown" data-dropdown="qs">
+                <button
+                  type="button"
+                  class="dropdown-trigger"
+                  id="dropdown-qs-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-label="Quick Share visibility"
+                >
+                  <span class="dropdown-value" id="dropdown-qs-value"
+                    >Visible to no one</span
+                  >
+                  <span class="dropdown-chevron" aria-hidden="true">
+                    <img src="./assets/chevron.svg" width="12" height="12" alt="" />
+                  </span>
+                </button>
+                <div
+                  class="dropdown-menu dropdown-menu--wide"
+                  id="dropdown-qs-menu"
+                  role="listbox"
+                  hidden
+                >
+                  <div class="dropdown-menu-label">Visible to</div>
+                  <button
+                    type="button"
+                    class="dropdown-option"
+                    role="option"
+                    data-value="No one"
+                    aria-selected="true"
+                  >
+                    <span>No one</span>
+                    <img
+                      class="radio-icon"
+                      src="./assets/radio-on.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    class="dropdown-option"
+                    role="option"
+                    data-value="My Android devices"
+                    aria-selected="false"
+                  >
+                    <span>My Android devices</span>
+                    <img
+                      class="radio-icon"
+                      src="./assets/radio-off.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    class="dropdown-option"
+                    role="option"
+                    data-value="My Google contacts"
+                    aria-selected="false"
+                  >
+                    <span>My Google contacts</span>
+                    <img
+                      class="radio-icon"
+                      src="./assets/radio-off.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

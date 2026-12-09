@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="radio-button" clip-path="url(#clip0_0_31)">
+<g id="a">
+<path id="Vector" d="M8 15.2857C3.98271 15.2857 0.714286 12.0173 0.714286 8C0.714286 3.98271 3.98271 0.714286 8 0.714286C12.0173 0.714286 15.2857 3.98271 15.2857 8C15.2857 12.0173 12.0173 15.2857 8 15.2857ZM8 1.57143C4.45537 1.57143 1.57143 4.45537 1.57143 8C1.57143 11.5446 4.45537 14.4286 8 14.4286C11.5446 14.4286 14.4286 11.5446 14.4286 8C14.4286 4.45537 11.5446 1.57143 8 1.57143Z" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_31">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
