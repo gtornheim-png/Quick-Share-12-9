@@ -3,9 +3,16 @@
  * State is independent from the NearSense menu experience.
  */
 
+const DURATION_MS = 10 * 60 * 1000;
+
 const VISIBILITY_COPY = {
   off: "NearSense is not visible to other devices",
   on: "This device is visible as “Griffin’s EliteBook”",
+};
+
+const INCREASE_COPY = {
+  inactive:
+    "Increase your visibility to nearby supported devices for 10 minutes",
 };
 
 /** Display label for dropdown trigger (matches Figma). */
@@ -25,10 +32,14 @@ const state = {
   hpPoly: "Everyone",
   quickShare: "My Android devices",
   openDropdown: /** @type {null | "hp" | "qs"} */ (null),
+  /** @type {number | null} */
+  expiresAt: null,
 };
 
 /** @type {ReturnType<typeof queryEls> | null} */
 let els = null;
+/** @type {number | null} */
+let tickId = null;
 
 function queryEls() {
   const root = document.getElementById("panel-settings");
@@ -39,6 +50,7 @@ function queryEls() {
     visibility: root.querySelector("#toggle-visibility"),
     visibilityDesc: root.querySelector("#visibility-desc"),
     increase: root.querySelector("#increase-visibility"),
+    increaseDesc: root.querySelector("#increase-desc"),
     enable: root.querySelector("#btn-enable"),
     hpTrigger: root.querySelector("#dropdown-hp-trigger"),
     hpValue: root.querySelector("#dropdown-hp-value"),
@@ -47,6 +59,53 @@ function queryEls() {
     qsValue: root.querySelector("#dropdown-qs-value"),
     qsMenu: root.querySelector("#dropdown-qs-menu"),
   };
+}
+
+/**
+ * @param {number} remainingMs
+ */
+function formatCountdown(remainingMs) {
+  const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
+
+  if (totalSec >= 60) {
+    const minutes = Math.floor(totalSec / 60);
+    const seconds = totalSec % 60;
+    const clock = `${minutes}:${String(seconds).padStart(2, "0")}`;
+    const unit = totalSec === 60 ? "minute" : "minutes";
+    return `${clock} ${unit}`;
+  }
+
+  const unit = totalSec === 1 ? "second" : "seconds";
+  return `${totalSec} ${unit}`;
+}
+
+function isBoostActive() {
+  return state.expiresAt != null && state.expiresAt > Date.now();
+}
+
+function clearTick() {
+  if (tickId != null) {
+    window.clearInterval(tickId);
+    tickId = null;
+  }
+}
+
+function stopBoost() {
+  state.expiresAt = null;
+  clearTick();
+}
+
+function startBoost() {
+  state.expiresAt = Date.now() + DURATION_MS;
+  clearTick();
+  tickId = window.setInterval(() => {
+    if (!isBoostActive()) {
+      stopBoost();
+      renderIncreaseRow();
+      return;
+    }
+    renderIncreaseRow();
+  }, 250);
 }
 
 function setToggle(el, on) {
@@ -58,6 +117,23 @@ function syncToggles() {
   setToggle(els.visibility, state.myVisibility);
 }
 
+function renderIncreaseRow() {
+  if (!els) return;
+
+  if (!isBoostActive()) {
+    els.increaseDesc.textContent = INCREASE_COPY.inactive;
+    els.enable.textContent = "Enable";
+    els.enable.classList.remove("is-active");
+    return;
+  }
+
+  const remaining = Math.max(0, state.expiresAt - Date.now());
+  const timeLabel = formatCountdown(remaining);
+  els.increaseDesc.innerHTML = `You are visible to supported devices for <span class="settings-time">${timeLabel}</span>`;
+  els.enable.textContent = "Stop";
+  els.enable.classList.add("is-active");
+}
+
 function syncVisibilitySection() {
   els.visibilityDesc.textContent = state.myVisibility
     ? VISIBILITY_COPY.on
@@ -66,6 +142,12 @@ function syncVisibilitySection() {
   const open = state.myVisibility;
   els.increase.classList.toggle("is-open", open);
   els.increase.setAttribute("aria-hidden", String(!open));
+
+  if (!open && state.expiresAt != null) {
+    stopBoost();
+  }
+
+  renderIncreaseRow();
 }
 
 function syncDropdowns() {
@@ -172,7 +254,24 @@ function onVisibilityToggle() {
     state.discoverNearby = true;
   }
 
+  if (!turningOn) {
+    stopBoost();
+  }
+
   render();
+}
+
+function onEnableClick() {
+  if (!state.myVisibility) return;
+
+  if (isBoostActive()) {
+    stopBoost();
+    renderIncreaseRow();
+    return;
+  }
+
+  startBoost();
+  renderIncreaseRow();
 }
 
 /**
@@ -205,11 +304,7 @@ export function initSettings() {
 
   els.discover.addEventListener("click", onDiscoverToggle);
   els.visibility.addEventListener("click", onVisibilityToggle);
-
-  els.enable.addEventListener("click", () => {
-    els.enable.classList.add("is-pressed");
-    setTimeout(() => els.enable.classList.remove("is-pressed"), 160);
-  });
+  els.enable.addEventListener("click", onEnableClick);
 
   bindDropdown("hp", els.hpTrigger, els.hpMenu);
   bindDropdown("qs", els.qsTrigger, els.qsMenu);

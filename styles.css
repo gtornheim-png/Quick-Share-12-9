@@ -81,7 +81,7 @@ body {
   padding: 9px 12px;
   border-radius: 6px;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   transition:
     background 160ms ease,
     border-color 160ms ease,
@@ -476,7 +476,14 @@ button:focus-visible {
   font-size: 12px;
   font-weight: 700;
   line-height: 18px;
-  transition: filter 160ms ease, transform 120ms ease;
+  transition:
+    filter 160ms ease,
+    transform 120ms ease,
+    background 160ms ease;
+}
+
+.btn-enable.is-active {
+  background: #2f2f2f;
 }
 
 .btn-enable:hover {
@@ -485,6 +492,11 @@ button:focus-visible {
 
 .btn-enable:active {
   transform: scale(0.98);
+}
+
+.settings-desc .settings-time {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
 }
 
 /* —— Device rows + dropdowns —— */
