@@ -4,7 +4,7 @@
  */
 
 const VISIBILITY_COPY = {
-  off: "This device is not visible to other HP & Poly devices",
+  off: "NearSense is not visible to other devices",
   on: "This device is visible as “Griffin’s EliteBook”",
 };
 
@@ -20,10 +20,10 @@ function visibleToLabel(value) {
 }
 
 const state = {
-  discoverNearby: false,
-  myVisibility: false,
-  hpPoly: "No one",
-  quickShare: "No one",
+  discoverNearby: true,
+  myVisibility: true,
+  hpPoly: "Everyone",
+  quickShare: "My Android devices",
   openDropdown: /** @type {null | "hp" | "qs"} */ (null),
 };
 

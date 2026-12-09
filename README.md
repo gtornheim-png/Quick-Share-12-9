@@ -39,4 +39,4 @@ All paths are relative (`./styles.css`, `./assets/...`), so the prototype also w
 | Toggle **Discover** alone | Only that toggle changes |
 | Dropdowns | Open when visibility is on; click outside or Escape to close |
 
-Initial state matches the Figma Off design: both toggles off, both dropdowns set to **No one**.
+Initial state: both toggles on, HP & Poly set to **Everyone**, Quick Share set to **My Android devices**.

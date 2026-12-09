@@ -76,7 +76,7 @@
                 class="toggle"
                 id="toggle-discover"
                 role="switch"
-                aria-checked="false"
+                aria-checked="true"
                 aria-label="Discover nearby devices"
               >
                 <span class="toggle-track"></span>
@@ -91,7 +91,7 @@
               <div class="settings-copy">
                 <div class="settings-label">My visibility</div>
                 <p class="settings-desc" id="visibility-desc">
-                  This device is not visible to other HP &amp; Poly devices
+                  This device is visible as “Griffin’s EliteBook”
                 </p>
               </div>
               <button
@@ -99,7 +99,7 @@
                 class="toggle"
                 id="toggle-visibility"
                 role="switch"
-                aria-checked="false"
+                aria-checked="true"
                 aria-label="My visibility"
               >
                 <span class="toggle-track"></span>
@@ -107,7 +107,7 @@
               </button>
             </div>
 
-            <div class="increase-visibility" id="increase-visibility" aria-hidden="true">
+            <div class="increase-visibility is-open" id="increase-visibility" aria-hidden="false">
               <div class="increase-visibility-inner">
                 <div class="card-divider" aria-hidden="true"></div>
                 <div class="settings-row settings-row--increase">
@@ -155,7 +155,7 @@
                   aria-label="HP and Poly devices visibility"
                 >
                   <span class="dropdown-value" id="dropdown-hp-value"
-                    >Visible to no one</span
+                    >Visible to everyone</span
                   >
                   <span class="dropdown-chevron" aria-hidden="true">
                     <img src="./assets/chevron.svg" width="12" height="12" alt="" />
@@ -173,12 +173,12 @@
                     class="dropdown-option"
                     role="option"
                     data-value="No one"
-                    aria-selected="true"
+                    aria-selected="false"
                   >
                     <span>No one</span>
                     <img
                       class="radio-icon"
-                      src="./assets/radio-on.svg"
+                      src="./assets/radio-off.svg"
                       width="16"
                       height="16"
                       alt=""
@@ -189,12 +189,12 @@
                     class="dropdown-option"
                     role="option"
                     data-value="Everyone"
-                    aria-selected="false"
+                    aria-selected="true"
                   >
                     <span>Everyone</span>
                     <img
                       class="radio-icon"
-                      src="./assets/radio-off.svg"
+                      src="./assets/radio-on.svg"
                       width="16"
                       height="16"
                       alt=""
@@ -232,7 +232,7 @@
                   aria-label="Quick Share visibility"
                 >
                   <span class="dropdown-value" id="dropdown-qs-value"
-                    >Visible to no one</span
+                    >Visible to my Android devices</span
                   >
                   <span class="dropdown-chevron" aria-hidden="true">
                     <img src="./assets/chevron.svg" width="12" height="12" alt="" />
@@ -250,12 +250,12 @@
                     class="dropdown-option"
                     role="option"
                     data-value="No one"
-                    aria-selected="true"
+                    aria-selected="false"
                   >
                     <span>No one</span>
                     <img
                       class="radio-icon"
-                      src="./assets/radio-on.svg"
+                      src="./assets/radio-off.svg"
                       width="16"
                       height="16"
                       alt=""
@@ -266,12 +266,12 @@
                     class="dropdown-option"
                     role="option"
                     data-value="My Android devices"
-                    aria-selected="false"
+                    aria-selected="true"
                   >
                     <span>My Android devices</span>
                     <img
                       class="radio-icon"
-                      src="./assets/radio-off.svg"
+                      src="./assets/radio-on.svg"
                       width="16"
                       height="16"
                       alt=""
