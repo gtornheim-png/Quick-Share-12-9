@@ -36,10 +36,81 @@ body {
 
 body {
   min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  overflow: auto;
+  background: #0a0a0c;
+}
+
+/* —— Prototype chrome (left rail; not part of product UI) —— */
+.proto-chrome {
+  flex: 0 0 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 20px 14px;
+  background: #0a0a0c;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 20;
+}
+
+.proto-chrome-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  padding: 0 4px;
+}
+
+.proto-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proto-tab {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.proto-tab:hover {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.proto-tab.is-active {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.proto-panel {
+  position: relative;
+  flex: 1 1 auto;
+  display: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+.proto-panel.is-active {
   display: grid;
   place-items: center;
-  overflow: auto;
-  background: #7eb8e8;
+  min-height: 100vh;
 }
 
 button {
@@ -59,7 +130,7 @@ button:focus-visible {
 
 /* —— Desktop wallpaper —— */
 .desktop {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
@@ -80,7 +151,8 @@ button:focus-visible {
   z-index: 1;
   display: flex;
   width: min(100% - 32px, var(--window-w));
-  height: min(100vh - 32px, var(--window-h));
+  height: min(100% - 32px, var(--window-h));
+  max-height: calc(100vh - 32px);
   border-radius: 20px;
   overflow: hidden;
   background: var(--surface-60);
@@ -607,7 +679,7 @@ button:focus-visible {
   .settings-window {
     flex-direction: column;
     height: auto;
-    max-height: calc(100vh - 16px);
+    max-height: calc(100vh - 88px);
   }
 
   .sidebar {
@@ -644,4 +716,252 @@ button:focus-visible {
   .dropdown {
     margin-left: 44px;
   }
+
+  body {
+    flex-direction: column;
+  }
+
+  .proto-chrome {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+  }
+
+  .proto-tabs {
+    flex-direction: row;
+  }
+
+  .proto-panel.is-active {
+    min-height: calc(100vh - 56px);
+  }
+}
+
+/* —— NearSense treatment (static UI + overlaid menu) —— */
+.ns-treatment {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 32px, 660px);
+  aspect-ratio: 660 / 500;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 20px 60px rgba(0, 0, 0, 0.45);
+  background: rgb(39, 47, 71);
+  user-select: none;
+}
+
+.ns-panel-scale {
+  position: absolute;
+  inset: 0;
+  width: 660px;
+  height: 500px;
+  transform-origin: top left;
+}
+
+.ns-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Invisible hit target over baked-in “NearSense ▾” label */
+.ns-link-hit {
+  position: absolute;
+  left: 250px;
+  top: 22px;
+  z-index: 5;
+  width: 121px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ns-link-hit:focus-visible {
+  outline: 2px solid rgba(2, 74, 216, 0.75);
+  outline-offset: 2px;
+}
+
+.ns-menu {
+  position: absolute;
+  left: 355px;
+  top: 50px;
+  z-index: 4;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  transform-origin: top center;
+  transition:
+    opacity var(--motion) var(--ease),
+    transform var(--motion) var(--ease);
+}
+
+.ns-menu[data-open="false"] {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  pointer-events: none;
+}
+
+.ns-menu[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ns-row {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 4px 0;
+  border-radius: 8px;
+}
+
+.ns-row--visibility {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ns-row--settings {
+  justify-content: center;
+}
+
+.ns-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ns-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #fff;
+}
+
+.ns-status {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ns-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  flex: 0 0 auto;
+}
+
+.ns-boost {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--motion) var(--ease);
+  pointer-events: none;
+}
+
+.ns-boost.is-open {
+  grid-template-rows: 1fr;
+  pointer-events: auto;
+}
+
+.ns-boost-inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--motion) var(--ease),
+    transform var(--motion) var(--ease);
+}
+
+.ns-boost.is-open .ns-boost-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ns-boost-inner > .ns-divider {
+  margin-bottom: 4px;
+}
+
+.ns-boost-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 0;
+}
+
+.ns-boost-copy {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ns-boost-copy .ns-time {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ns-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 120ms ease, background 160ms ease;
+}
+
+.ns-btn:hover {
+  filter: brightness(1.08);
+}
+
+.ns-btn:active {
+  transform: scale(0.98);
+}
+
+.ns-btn--primary,
+.ns-btn.is-primary {
+  height: 30px;
+  max-height: 30px;
+  margin-top: 8px;
+  background: var(--accent);
+  border: 0;
+}
+
+.ns-btn.is-secondary {
+  height: 30px;
+  max-height: 30px;
+  margin-top: 8px;
+  background: #2f2f2f;
+  border: 0;
+}
+
+.ns-btn--ghost {
+  height: 24px;
+  max-height: 24px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 28px;
 }

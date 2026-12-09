@@ -3,10 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NearSense Settings</title>
+    <title>NearSense Prototype</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <header class="proto-chrome" role="banner">
+      <div class="proto-chrome-label">Prototype</div>
+      <nav class="proto-tabs" role="tablist" aria-label="Prototype views">
+        <button
+          type="button"
+          class="proto-tab is-active"
+          role="tab"
+          data-tab="settings"
+          aria-selected="true"
+          aria-controls="panel-settings"
+          id="tab-settings"
+        >
+          Settings
+        </button>
+        <button
+          type="button"
+          class="proto-tab"
+          role="tab"
+          data-tab="nearsense"
+          aria-selected="false"
+          aria-controls="panel-nearsense"
+          id="tab-nearsense"
+        >
+          NearSense
+        </button>
+      </nav>
+    </header>
+
+    <div
+      class="proto-panel is-active"
+      id="panel-settings"
+      data-panel="settings"
+      role="tabpanel"
+      aria-labelledby="tab-settings"
+    >
     <div class="desktop" aria-hidden="true">
       <img class="desktop-wallpaper" src="./assets/wallpaper.jpg" alt="" />
     </div>
@@ -300,6 +335,93 @@
         </div>
       </section>
     </main>
+    </div>
+
+    <div
+      class="proto-panel"
+      id="panel-nearsense"
+      data-panel="nearsense"
+      role="tabpanel"
+      aria-labelledby="tab-nearsense"
+      hidden
+    >
+      <section class="ns-treatment" aria-label="NearSense experience">
+        <div class="ns-panel-scale">
+          <!-- Static NearSense UI background — not tied to My visibility -->
+          <img
+            class="ns-bg"
+            src="./assets/nearsense-bg.png"
+            width="660"
+            height="500"
+            alt=""
+            draggable="false"
+          />
+
+          <button
+            type="button"
+            class="ns-link-hit"
+            id="ns-link-hit"
+            aria-label="Open NearSense menu"
+            aria-expanded="false"
+            aria-controls="ns-menu"
+          ></button>
+
+          <div
+            class="ns-menu"
+            id="ns-menu"
+            role="dialog"
+            aria-labelledby="ns-visibility-label"
+            data-open="false"
+          >
+            <div class="ns-row ns-row--visibility">
+              <div class="ns-copy">
+                <div class="ns-label" id="ns-visibility-label">My visibility</div>
+                <p class="ns-status" id="ns-visibility-status">
+                  You are visible to other HP devices
+                </p>
+              </div>
+              <button
+                type="button"
+                class="toggle"
+                id="ns-toggle-visibility"
+                role="switch"
+                aria-checked="true"
+                aria-label="My visibility"
+              >
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </button>
+            </div>
+
+            <div class="ns-boost is-open" id="ns-boost" aria-hidden="false">
+              <div class="ns-boost-inner">
+                <div class="ns-divider" aria-hidden="true"></div>
+                <div class="ns-boost-body">
+                  <p class="ns-boost-copy" id="ns-boost-copy">
+                    Increase your visibility to supported devices for 10 minutes
+                  </p>
+                  <button
+                    type="button"
+                    class="ns-btn ns-btn--primary is-primary"
+                    id="ns-boost-btn"
+                  >
+                    Increase my visibility
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ns-divider" aria-hidden="true"></div>
+
+            <div class="ns-row ns-row--settings">
+              <button type="button" class="ns-btn ns-btn--ghost" id="ns-settings-btn">
+                NearSense Settings
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <script type="module" src="./app.js"></script>
   </body>
