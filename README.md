@@ -37,11 +37,12 @@ Initial Settings state: both toggles on, HP & Poly **Everyone**, Quick Share **M
 
 | Action | Result |
 | --- | --- |
-| Turn **My visibility** on | Reveals temporary visibility section |
-| Turn **My visibility** off | Hides section; cancels any active countdown |
-| **Increase my visibility** | Starts a 10:00 countdown (timestamp-based) |
-| **Decrease my visibility** | Cancels countdown and restores inactive section |
-| Countdown expires | Returns to inactive section; visibility stays on |
-| **Open NearSense Settings** | Switches to the Settings tab |
+| Turn **My visibility** on | Status: visible to supported devices; reveals “Visible to everyone” boost |
+| Turn **My visibility** off | Status: not visible to anyone; cancels any active countdown |
+| **Visible to everyone** | Starts a 10:00 countdown; status/chip update to Everyone |
+| **Cancel** | Ends countdown and restores supported-devices status |
+| Countdown expires | Returns to supported-devices status; visibility stays on |
+| Click NearSense / status chip | Opens the visibility menu |
+| Click outside menu / Escape | Closes the menu |
 
 Tab state (including an active countdown) is preserved when switching views.

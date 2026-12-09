@@ -126,7 +126,8 @@
               <div class="settings-copy">
                 <div class="settings-label">My visibility</div>
                 <p class="settings-desc" id="visibility-desc">
-                  This device is visible as “Griffin’s EliteBook”
+                  Visible to supported devices as
+                  <span class="settings-emph">Griffin’s EliteBook</span>
                 </p>
               </div>
               <button
@@ -144,19 +145,15 @@
 
             <div class="increase-visibility is-open" id="increase-visibility" aria-hidden="false">
               <div class="increase-visibility-inner">
-                <div class="card-divider" aria-hidden="true"></div>
+                <div class="card-divider" id="increase-divider" aria-hidden="true"></div>
                 <div class="settings-row settings-row--increase">
-                  <div class="settings-copy">
-                    <div class="settings-label settings-label--sm">
-                      Increase visibility
-                    </div>
+                  <div class="settings-copy" id="increase-copy">
                     <p class="settings-desc" id="increase-desc">
-                      Increase your visibility to nearby supported devices for
-                      10 minutes
+                      Be visible to everyone for 10 minutes
                     </p>
                   </div>
                   <button type="button" class="btn-enable" id="btn-enable">
-                    Enable
+                    Visible to everyone
                   </button>
                 </div>
               </div>
@@ -350,7 +347,8 @@
           <!-- Static NearSense UI background — not tied to My visibility -->
           <img
             class="ns-bg"
-            src="./assets/nearsense-bg.png"
+            id="ns-bg"
+            src="./assets/nearsense-bg-on.png"
             width="660"
             height="500"
             alt=""
@@ -374,12 +372,7 @@
             data-open="false"
           >
             <div class="ns-row ns-row--visibility">
-              <div class="ns-copy">
-                <div class="ns-label" id="ns-visibility-label">My visibility</div>
-                <p class="ns-status" id="ns-visibility-status">
-                  You are visible to other HP devices
-                </p>
-              </div>
+              <div class="ns-label" id="ns-visibility-label">My visibility</div>
               <button
                 type="button"
                 class="toggle"
@@ -393,30 +386,27 @@
               </button>
             </div>
 
+            <p class="ns-status" id="ns-visibility-status">
+              Visible to supported devices as
+              <span class="ns-emph">Griffin’s EliteBook</span>
+            </p>
+
             <div class="ns-boost is-open" id="ns-boost" aria-hidden="false">
               <div class="ns-boost-inner">
-                <div class="ns-divider" aria-hidden="true"></div>
+                <div class="ns-divider" id="ns-boost-divider" aria-hidden="true"></div>
                 <div class="ns-boost-body">
                   <p class="ns-boost-copy" id="ns-boost-copy">
-                    Increase your visibility to supported devices for 10 minutes
+                    Be visible to everyone for 10 minutes
                   </p>
                   <button
                     type="button"
                     class="ns-btn ns-btn--primary is-primary"
                     id="ns-boost-btn"
                   >
-                    Increase my visibility
+                    Visible to everyone
                   </button>
                 </div>
               </div>
-            </div>
-
-            <div class="ns-divider" aria-hidden="true"></div>
-
-            <div class="ns-row ns-row--settings">
-              <button type="button" class="ns-btn ns-btn--ghost" id="ns-settings-btn">
-                NearSense Settings
-              </button>
             </div>
           </div>
         </div>

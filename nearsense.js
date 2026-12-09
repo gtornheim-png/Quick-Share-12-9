@@ -1,19 +1,23 @@
 /**
  * NearSense tab — floating visibility menu with temporary boost countdown.
  * State is independent from the Settings tab.
- * Background NearSense UI is static and unaffected by My visibility.
+ * Background swaps across Not visible / Visible / Everyone Figma frames.
  */
 
 const DURATION_MS = 10 * 60 * 1000;
+const DEVICE_NAME = "Griffin’s EliteBook";
+
+const BG = {
+  off: "./assets/nearsense-bg-off.png",
+  on: "./assets/nearsense-bg-on.png",
+  everyone: "./assets/nearsense-bg-everyone.png",
+};
 
 const COPY = {
-  statusOff: "You are not visible to other HP devices",
-  statusOn: "You are visible to other HP devices",
-  boostInactive: "Increase your visibility to supported devices for 10 minutes",
-  settingsOff: "NearSense Settings",
-  settingsOn: "Open NearSense Settings",
-  increase: "Increase my visibility",
-  decrease: "Decrease my visibility",
+  statusOff: "Not visible to anyone",
+  boostInactive: "Be visible to everyone for 10 minutes",
+  increase: "Visible to everyone",
+  cancel: "Cancel",
 };
 
 const state = {
@@ -27,8 +31,6 @@ const state = {
 let els = null;
 /** @type {number | null} */
 let tickId = null;
-/** @type {((tabId: string) => void) | null} */
-let onOpenSettings = null;
 
 function queryEls() {
   const root = document.getElementById("panel-nearsense");
@@ -37,14 +39,15 @@ function queryEls() {
     root,
     treatment: root.querySelector(".ns-treatment"),
     scaleEl: root.querySelector(".ns-panel-scale"),
+    bg: root.querySelector("#ns-bg"),
     linkHit: root.querySelector("#ns-link-hit"),
     menu: root.querySelector("#ns-menu"),
     toggle: root.querySelector("#ns-toggle-visibility"),
     status: root.querySelector("#ns-visibility-status"),
     boost: root.querySelector("#ns-boost"),
+    boostDivider: root.querySelector("#ns-boost-divider"),
     boostCopy: root.querySelector("#ns-boost-copy"),
     boostBtn: root.querySelector("#ns-boost-btn"),
-    settingsBtn: root.querySelector("#ns-settings-btn"),
   };
 }
 
@@ -91,7 +94,7 @@ function startBoost() {
       render();
       return;
     }
-    renderBoostCopy();
+    renderStatusAndBoost();
   }, 250);
 }
 
@@ -106,23 +109,63 @@ function setMenuOpen(open) {
   );
 }
 
-function renderBoostCopy() {
+function emph(text) {
+  return `<span class="ns-emph">${text}</span>`;
+}
+
+function syncBackground() {
+  if (!els?.bg) return;
+
+  const on = state.myVisibility;
+  const boost = on && isBoostActive();
+  const next = !on ? BG.off : boost ? BG.everyone : BG.on;
+
+  if (els.bg.getAttribute("src") !== next) {
+    els.bg.setAttribute("src", next);
+  }
+}
+
+function renderStatusAndBoost() {
   if (!els) return;
 
-  if (!isBoostActive()) {
-    els.boostCopy.innerHTML = COPY.boostInactive;
+  const on = state.myVisibility;
+  const boost = on && isBoostActive();
+
+  syncBackground();
+
+  if (!on) {
+    els.status.textContent = COPY.statusOff;
+  } else if (boost) {
+    const remaining = Math.max(0, state.expiresAt - Date.now());
+    const timeLabel = formatCountdown(remaining);
+    els.status.innerHTML = `Visible to everyone for ${emph(timeLabel)} as ${emph(DEVICE_NAME)}`;
+  } else {
+    els.status.innerHTML = `Visible to supported devices as ${emph(DEVICE_NAME)}`;
+  }
+
+  els.boost.classList.toggle("is-open", on);
+  els.boost.setAttribute("aria-hidden", String(!on));
+  els.boost.classList.toggle("is-active", boost);
+
+  if (els.boostDivider) {
+    els.boostDivider.hidden = boost;
+  }
+
+  if (!on) return;
+
+  if (boost) {
+    els.boostCopy.hidden = true;
+    els.boostCopy.textContent = "";
+    els.boostBtn.textContent = COPY.cancel;
+    els.boostBtn.classList.add("is-secondary");
+    els.boostBtn.classList.remove("is-primary");
+  } else {
+    els.boostCopy.hidden = false;
+    els.boostCopy.textContent = COPY.boostInactive;
     els.boostBtn.textContent = COPY.increase;
     els.boostBtn.classList.remove("is-secondary");
     els.boostBtn.classList.add("is-primary");
-    return;
   }
-
-  const remaining = Math.max(0, state.expiresAt - Date.now());
-  const timeLabel = formatCountdown(remaining);
-  els.boostCopy.innerHTML = `You are visible to supported devices for <span class="ns-time">${timeLabel}</span>.`;
-  els.boostBtn.textContent = COPY.decrease;
-  els.boostBtn.classList.add("is-secondary");
-  els.boostBtn.classList.remove("is-primary");
 }
 
 function render() {
@@ -132,19 +175,12 @@ function render() {
 
   const on = state.myVisibility;
   els.toggle.setAttribute("aria-checked", String(on));
-  els.status.textContent = on ? COPY.statusOn : COPY.statusOff;
 
-  els.boost.classList.toggle("is-open", on);
-  els.boost.setAttribute("aria-hidden", String(!on));
-
-  els.settingsBtn.textContent = on ? COPY.settingsOn : COPY.settingsOff;
-
-  if (!on) {
-    // Visibility off cancels any active countdown
-    if (state.expiresAt != null) stopBoost();
+  if (!on && state.expiresAt != null) {
+    stopBoost();
   }
 
-  renderBoostCopy();
+  renderStatusAndBoost();
 }
 
 function onVisibilityToggle() {
@@ -177,17 +213,24 @@ function syncPanelScale() {
 }
 
 /**
+ * Prefetch all state backgrounds so swaps don’t flash.
+ */
+function prefetchBackgrounds() {
+  Object.values(BG).forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+}
+
+/**
  * @param {{ onOpenSettings?: (tabId: string) => void }} [options]
  */
-export function initNearSense(options = {}) {
+export function initNearSense(_options = {}) {
   els = queryEls();
-  onOpenSettings = options.onOpenSettings ?? null;
+  prefetchBackgrounds();
 
   els.toggle.addEventListener("click", onVisibilityToggle);
   els.boostBtn.addEventListener("click", onBoostClick);
-  els.settingsBtn.addEventListener("click", () => {
-    onOpenSettings?.("settings");
-  });
 
   els.linkHit.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -195,7 +238,7 @@ export function initNearSense(options = {}) {
   });
 
   // Click outside the modal (within the NearSense stage) closes it.
-  // Clicks on the NearSense label/caret reopen it via linkHit above.
+  // Clicks on the NearSense label/status reopen it via linkHit above.
   els.treatment.addEventListener("click", (e) => {
     const target = /** @type {Node} */ (e.target);
     if (els.menu.contains(target) || els.linkHit.contains(target)) return;
@@ -228,7 +271,7 @@ export function initNearSense(options = {}) {
         render();
         return;
       }
-      renderBoostCopy();
+      renderStatusAndBoost();
     }, 250);
   }
 

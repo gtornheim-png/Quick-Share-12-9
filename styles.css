@@ -334,7 +334,9 @@ button:focus-visible {
 }
 
 .settings-row--increase {
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   padding-top: 12px;
 }
 
@@ -466,11 +468,12 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-width: 24px;
-  height: 24px;
-  max-height: 24px;
+  height: 30px;
+  max-height: 30px;
   padding: 0 16px;
-  border-radius: 28px;
+  border-radius: 24px;
   background: var(--accent);
   color: #fff;
   font-size: 12px;
@@ -492,11 +495,6 @@ button:focus-visible {
 
 .btn-enable:active {
   transform: scale(0.98);
-}
-
-.settings-desc .settings-time {
-  color: #fff;
-  font-variant-numeric: tabular-nums;
 }
 
 /* —— Device rows + dropdowns —— */
@@ -783,14 +781,14 @@ button:focus-visible {
   pointer-events: none;
 }
 
-/* Invisible hit target over baked-in “NearSense ▾” label */
+/* Invisible hit target over NearSense title + status chip */
 .ns-link-hit {
   position: absolute;
-  left: 250px;
-  top: 22px;
+  left: 196px;
+  top: 21px;
   z-index: 5;
-  width: 121px;
-  height: 24px;
+  width: 223px;
+  height: 26px;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -845,19 +843,13 @@ button:focus-visible {
 
 .ns-row--visibility {
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
 }
 
-.ns-row--settings {
-  justify-content: center;
-}
-
-.ns-copy {
+.ns-label {
   flex: 1 1 auto;
   min-width: 0;
-}
-
-.ns-label {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -870,6 +862,12 @@ button:focus-visible {
   font-weight: 400;
   line-height: 18px;
   color: rgba(255, 255, 255, 0.6);
+}
+
+.ns-emph,
+.settings-emph {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
 }
 
 .ns-divider {
@@ -917,6 +915,10 @@ button:focus-visible {
   padding: 4px 0;
 }
 
+.ns-boost.is-active .ns-boost-body {
+  padding-top: 4px;
+}
+
 .ns-boost-copy {
   margin: 0;
   font-size: 12px;
@@ -925,9 +927,8 @@ button:focus-visible {
   color: rgba(255, 255, 255, 0.6);
 }
 
-.ns-boost-copy .ns-time {
-  color: #fff;
-  font-variant-numeric: tabular-nums;
+.ns-boost-copy[hidden] {
+  display: none;
 }
 
 .ns-btn {
@@ -964,16 +965,20 @@ button:focus-visible {
 .ns-btn.is-secondary {
   height: 30px;
   max-height: 30px;
-  margin-top: 8px;
+  margin-top: 0;
   background: #2f2f2f;
   border: 0;
 }
 
-.ns-btn--ghost {
-  height: 24px;
-  max-height: 24px;
-  padding: 0 16px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 28px;
+.ns-boost:not(.is-active) .ns-btn.is-primary {
+  margin-top: 8px;
+}
+
+#increase-copy[hidden],
+#increase-divider[hidden] {
+  display: none;
+}
+
+.increase-visibility.is-boosted .settings-row--increase {
+  padding-top: 8px;
 }

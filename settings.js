@@ -4,15 +4,16 @@
  */
 
 const DURATION_MS = 10 * 60 * 1000;
+const DEVICE_NAME = "Griffin’s EliteBook";
 
 const VISIBILITY_COPY = {
-  off: "NearSense is not visible to other devices",
-  on: "This device is visible as “Griffin’s EliteBook”",
+  off: "Not visible to anyone",
 };
 
 const INCREASE_COPY = {
-  inactive:
-    "Increase your visibility to nearby supported devices for 10 minutes",
+  inactive: "Be visible to everyone for 10 minutes",
+  enable: "Visible to everyone",
+  cancel: "Cancel",
 };
 
 /** Display label for dropdown trigger (matches Figma). */
@@ -50,6 +51,8 @@ function queryEls() {
     visibility: root.querySelector("#toggle-visibility"),
     visibilityDesc: root.querySelector("#visibility-desc"),
     increase: root.querySelector("#increase-visibility"),
+    increaseDivider: root.querySelector("#increase-divider"),
+    increaseCopy: root.querySelector("#increase-copy"),
     increaseDesc: root.querySelector("#increase-desc"),
     enable: root.querySelector("#btn-enable"),
     hpTrigger: root.querySelector("#dropdown-hp-trigger"),
@@ -101,10 +104,10 @@ function startBoost() {
   tickId = window.setInterval(() => {
     if (!isBoostActive()) {
       stopBoost();
-      renderIncreaseRow();
+      renderVisibilityCopy();
       return;
     }
-    renderIncreaseRow();
+    renderVisibilityCopy();
   }, 250);
 }
 
@@ -117,28 +120,46 @@ function syncToggles() {
   setToggle(els.visibility, state.myVisibility);
 }
 
-function renderIncreaseRow() {
+function emph(text) {
+  return `<span class="settings-emph">${text}</span>`;
+}
+
+function renderVisibilityCopy() {
   if (!els) return;
 
-  if (!isBoostActive()) {
-    els.increaseDesc.textContent = INCREASE_COPY.inactive;
-    els.enable.textContent = "Enable";
-    els.enable.classList.remove("is-active");
-    return;
+  const on = state.myVisibility;
+  const boost = on && isBoostActive();
+
+  if (!on) {
+    els.visibilityDesc.textContent = VISIBILITY_COPY.off;
+  } else if (boost) {
+    const remaining = Math.max(0, state.expiresAt - Date.now());
+    const timeLabel = formatCountdown(remaining);
+    els.visibilityDesc.innerHTML = `Visible to everyone for ${emph(timeLabel)} as ${emph(DEVICE_NAME)}`;
+  } else {
+    els.visibilityDesc.innerHTML = `Visible to supported devices as ${emph(DEVICE_NAME)}`;
   }
 
-  const remaining = Math.max(0, state.expiresAt - Date.now());
-  const timeLabel = formatCountdown(remaining);
-  els.increaseDesc.innerHTML = `You are visible to supported devices for <span class="settings-time">${timeLabel}</span>`;
-  els.enable.textContent = "Stop";
-  els.enable.classList.add("is-active");
+  if (els.increaseDivider) {
+    els.increaseDivider.hidden = boost;
+  }
+  if (els.increaseCopy) {
+    els.increaseCopy.hidden = boost;
+  }
+
+  els.increase.classList.toggle("is-boosted", boost);
+
+  if (!boost) {
+    els.increaseDesc.textContent = INCREASE_COPY.inactive;
+    els.enable.textContent = INCREASE_COPY.enable;
+    els.enable.classList.remove("is-active");
+  } else {
+    els.enable.textContent = INCREASE_COPY.cancel;
+    els.enable.classList.add("is-active");
+  }
 }
 
 function syncVisibilitySection() {
-  els.visibilityDesc.textContent = state.myVisibility
-    ? VISIBILITY_COPY.on
-    : VISIBILITY_COPY.off;
-
   const open = state.myVisibility;
   els.increase.classList.toggle("is-open", open);
   els.increase.setAttribute("aria-hidden", String(!open));
@@ -147,7 +168,7 @@ function syncVisibilitySection() {
     stopBoost();
   }
 
-  renderIncreaseRow();
+  renderVisibilityCopy();
 }
 
 function syncDropdowns() {
@@ -266,12 +287,12 @@ function onEnableClick() {
 
   if (isBoostActive()) {
     stopBoost();
-    renderIncreaseRow();
+    renderVisibilityCopy();
     return;
   }
 
   startBoost();
-  renderIncreaseRow();
+  renderVisibilityCopy();
 }
 
 /**

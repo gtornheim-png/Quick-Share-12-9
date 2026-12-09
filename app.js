@@ -33,4 +33,4 @@ function initTabs() {
 initTabs();
 setActiveTab("settings");
 initSettings();
-initNearSense({ onOpenSettings: setActiveTab });
+initNearSense();
