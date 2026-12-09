@@ -70,8 +70,14 @@ function syncDropdowns() {
   els.hpTrigger.disabled = !enabled;
   els.qsTrigger.disabled = !enabled;
 
-  els.hpValue.textContent = visibleToLabel(state.hpPoly);
-  els.qsValue.textContent = visibleToLabel(state.quickShare);
+  // When visibility is off, triggers show "Visible to no one" while the
+  // underlying selections stay stored and restore when visibility turns on.
+  els.hpValue.textContent = enabled
+    ? visibleToLabel(state.hpPoly)
+    : visibleToLabel("No one");
+  els.qsValue.textContent = enabled
+    ? visibleToLabel(state.quickShare)
+    : visibleToLabel("No one");
 
   syncDropdownMenu("hp", state.hpPoly, els.hpMenu);
   syncDropdownMenu("qs", state.quickShare, els.qsMenu);
