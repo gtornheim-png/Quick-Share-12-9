@@ -4,33 +4,27 @@
  */
 
 const DURATION_MS = 10 * 60 * 1000;
-const DEVICE_NAME = "Griffin’s EliteBook";
+const DEVICE_NAME = "“Griffin’s EliteBook”";
+
+const DISCOVER_COPY = {
+  on: "Nearby discover is on",
+  off: "Nearby discover is off",
+};
 
 const VISIBILITY_COPY = {
   off: "Not visible to anyone",
 };
 
 const INCREASE_COPY = {
-  inactive: "Be visible to everyone for 10 minutes",
+  inactive: "Increase your visibility to everyone for 10 minutes",
   enable: "Visible to everyone",
   cancel: "Cancel",
 };
 
-/** Display label for dropdown trigger (matches Figma). */
-function visibleToLabel(value) {
-  const map = {
-    "No one": "Visible to no one",
-    Everyone: "Visible to everyone",
-    "My Android devices": "Visible to my Android devices",
-    "My Google contacts": "Visible to my Google contacts",
-  };
-  return map[value] ?? `Visible to ${value}`;
-}
-
 const state = {
   discoverNearby: true,
   myVisibility: true,
-  hpPoly: "Everyone",
+  hpPoly: "All HP devices",
   quickShare: "My Android devices",
   openDropdown: /** @type {null | "hp" | "qs"} */ (null),
   /** @type {number | null} */
@@ -48,6 +42,7 @@ function queryEls() {
   return {
     root,
     discover: root.querySelector("#toggle-discover"),
+    discoverDesc: root.querySelector("#discover-desc"),
     visibility: root.querySelector("#toggle-visibility"),
     visibilityDesc: root.querySelector("#visibility-desc"),
     increase: root.querySelector("#increase-visibility"),
@@ -118,6 +113,11 @@ function setToggle(el, on) {
 function syncToggles() {
   setToggle(els.discover, state.discoverNearby);
   setToggle(els.visibility, state.myVisibility);
+  if (els.discoverDesc) {
+    els.discoverDesc.textContent = state.discoverNearby
+      ? DISCOVER_COPY.on
+      : DISCOVER_COPY.off;
+  }
 }
 
 function emph(text) {
@@ -132,30 +132,30 @@ function renderVisibilityCopy() {
 
   if (!on) {
     els.visibilityDesc.textContent = VISIBILITY_COPY.off;
-  } else if (boost) {
-    const remaining = Math.max(0, state.expiresAt - Date.now());
-    const timeLabel = formatCountdown(remaining);
-    els.visibilityDesc.innerHTML = `Visible to everyone for ${emph(timeLabel)} as ${emph(DEVICE_NAME)}`;
   } else {
     els.visibilityDesc.innerHTML = `Visible to supported devices as ${emph(DEVICE_NAME)}`;
   }
 
-  if (els.increaseDivider) {
-    els.increaseDivider.hidden = boost;
-  }
-  if (els.increaseCopy) {
-    els.increaseCopy.hidden = boost;
-  }
+  if (els.increaseDivider) els.increaseDivider.hidden = false;
+  if (els.increaseCopy) els.increaseCopy.hidden = false;
 
-  els.increase.classList.toggle("is-boosted", boost);
-
-  if (!boost) {
+  if (!on) {
     els.increaseDesc.textContent = INCREASE_COPY.inactive;
     els.enable.textContent = INCREASE_COPY.enable;
     els.enable.classList.remove("is-active");
-  } else {
+    return;
+  }
+
+  if (boost) {
+    const remaining = Math.max(0, state.expiresAt - Date.now());
+    const timeLabel = formatCountdown(remaining);
+    els.increaseDesc.innerHTML = `Visible to everyone for ${emph(timeLabel)}`;
     els.enable.textContent = INCREASE_COPY.cancel;
     els.enable.classList.add("is-active");
+  } else {
+    els.increaseDesc.textContent = INCREASE_COPY.inactive;
+    els.enable.textContent = INCREASE_COPY.enable;
+    els.enable.classList.remove("is-active");
   }
 }
 
@@ -181,14 +181,9 @@ function syncDropdowns() {
   els.hpTrigger.disabled = !enabled;
   els.qsTrigger.disabled = !enabled;
 
-  // When visibility is off, triggers show "Visible to no one" while the
-  // underlying selections stay stored and restore when visibility turns on.
-  els.hpValue.textContent = enabled
-    ? visibleToLabel(state.hpPoly)
-    : visibleToLabel("No one");
-  els.qsValue.textContent = enabled
-    ? visibleToLabel(state.quickShare)
-    : visibleToLabel("No one");
+  // Off → show “No one”; on → restore last active selections.
+  els.hpValue.textContent = enabled ? state.hpPoly : "No one";
+  els.qsValue.textContent = enabled ? state.quickShare : "No one";
 
   syncDropdownMenu(state.hpPoly, els.hpMenu);
   syncDropdownMenu(state.quickShare, els.qsMenu);

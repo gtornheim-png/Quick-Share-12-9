@@ -101,9 +101,8 @@
             <div class="settings-row">
               <div class="settings-copy">
                 <div class="settings-label">Discover nearby devices</div>
-                <p class="settings-desc">
-                  NearSense lets you connect to nearby devices and manage your
-                  visibility to others
+                <p class="settings-desc" id="discover-desc">
+                  Nearby discover is on
                 </p>
               </div>
               <button
@@ -127,7 +126,7 @@
                 <div class="settings-label">My visibility</div>
                 <p class="settings-desc" id="visibility-desc">
                   Visible to supported devices as
-                  <span class="settings-emph">Griffin’s EliteBook</span>
+                  <span class="settings-emph">“Griffin’s EliteBook”</span>
                 </p>
               </div>
               <button
@@ -149,7 +148,7 @@
                 <div class="settings-row settings-row--increase">
                   <div class="settings-copy" id="increase-copy">
                     <p class="settings-desc" id="increase-desc">
-                      Be visible to everyone for 10 minutes
+                      Increase your visibility to everyone for 10 minutes
                     </p>
                   </div>
                   <button type="button" class="btn-enable" id="btn-enable">
@@ -173,8 +172,7 @@
                   HP &amp; Poly devices
                 </div>
                 <p class="settings-desc settings-desc--wrap">
-                  Choose which HP and Poly devices can discover you when your
-                  visibility is on.
+                  Choose which HP and Poly devices can discover you
                 </p>
               </div>
               <div class="dropdown" data-dropdown="hp">
@@ -187,7 +185,7 @@
                   aria-label="HP and Poly devices visibility"
                 >
                   <span class="dropdown-value" id="dropdown-hp-value"
-                    >Visible to everyone</span
+                    >All HP devices</span
                   >
                   <span class="dropdown-chevron" aria-hidden="true">
                     <img src="./assets/chevron.svg" width="12" height="12" alt="" />
@@ -220,10 +218,10 @@
                     type="button"
                     class="dropdown-option"
                     role="option"
-                    data-value="Everyone"
+                    data-value="All HP devices"
                     aria-selected="true"
                   >
-                    <span>Everyone</span>
+                    <span>All HP devices</span>
                     <img
                       class="radio-icon"
                       src="./assets/radio-on.svg"
@@ -250,8 +248,7 @@
               <div class="device-copy">
                 <div class="settings-label settings-label--sm">Quick Share</div>
                 <p class="settings-desc settings-desc--wrap">
-                  Choose which Android devices can discover you when your
-                  visibility is on.
+                  Choose which Android devices can discover you
                 </p>
               </div>
               <div class="dropdown" data-dropdown="qs">
@@ -264,7 +261,7 @@
                   aria-label="Quick Share visibility"
                 >
                   <span class="dropdown-value" id="dropdown-qs-value"
-                    >Visible to my Android devices</span
+                    >My Android devices</span
                   >
                   <span class="dropdown-chevron" aria-hidden="true">
                     <img src="./assets/chevron.svg" width="12" height="12" alt="" />

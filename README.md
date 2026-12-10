@@ -28,10 +28,10 @@ Open [http://localhost:8080](http://localhost:8080). Settings is the default tab
 | Action | Result |
 | --- | --- |
 | Turn **My visibility** on | Turns on Discover if needed; reveals Increase visibility; enables dropdowns |
-| Turn **My visibility** off | Hides Increase visibility; dropdowns show **Visible to no one** (disabled); selections restored when turned back on |
-| Toggle **Discover** alone | Only that toggle changes |
+| Turn **My visibility** off | Hides boost row; dropdowns show **No one** (disabled); last selections restore when turned back on |
+| Toggle **Discover** | Subtitle switches between “Nearby discover is on/off”; turning Discover off also turns visibility off |
 
-Initial Settings state: both toggles on, HP & Poly **Everyone**, Quick Share **My Android devices**.
+Initial Settings state: both toggles on, HP & Poly **All HP devices**, Quick Share **My Android devices**.
 
 ### NearSense
 

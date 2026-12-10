@@ -334,11 +334,11 @@ button:focus-visible {
 }
 
 .settings-row--increase {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
+  align-items: center;
+  gap: 16px;
   padding-top: 12px;
 }
+
 
 .settings-copy {
   min-width: 0;
@@ -366,7 +366,7 @@ button:focus-visible {
 }
 
 .settings-desc--wrap {
-  max-width: 230px;
+  white-space: nowrap;
 }
 
 .settings-section-label {
@@ -468,17 +468,17 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
   min-width: 24px;
-  height: 30px;
-  max-height: 30px;
+  height: 24px;
+  max-height: 24px;
   padding: 0 16px;
-  border-radius: 24px;
+  border-radius: 28px;
   background: var(--accent);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
   line-height: 18px;
+  white-space: nowrap;
   transition:
     filter 160ms ease,
     transform 120ms ease,
@@ -500,7 +500,7 @@ button:focus-visible {
 /* —— Device rows + dropdowns —— */
 .device-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   width: 100%;
   min-height: 50px;
@@ -515,7 +515,6 @@ button:focus-visible {
   overflow: hidden;
   display: grid;
   place-items: center;
-  margin-top: 4px;
 }
 
 .device-icon--hp {
@@ -549,7 +548,6 @@ button:focus-visible {
 .dropdown {
   position: relative;
   flex: 0 0 auto;
-  margin-top: 4px;
   margin-left: auto;
   opacity: 1;
   transition: opacity var(--motion) var(--ease);
@@ -603,7 +601,8 @@ button:focus-visible {
   bottom: calc(100% + 6px);
   right: 0;
   z-index: 20;
-  min-width: 122px;
+  width: max-content;
+  min-width: 144px;
   padding: 4px 8px;
   border-radius: 6px;
   background: var(--surface);
@@ -650,6 +649,11 @@ button:focus-visible {
   font-size: 12px;
   line-height: 18px;
   text-align: left;
+  white-space: nowrap;
+}
+
+.dropdown-option > span {
+  white-space: nowrap;
 }
 
 .dropdown-option:first-of-type {
@@ -974,11 +978,3 @@ button:focus-visible {
   margin-top: 8px;
 }
 
-#increase-copy[hidden],
-#increase-divider[hidden] {
-  display: none;
-}
-
-.increase-visibility.is-boosted .settings-row--increase {
-  padding-top: 8px;
-}
