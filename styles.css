@@ -340,9 +340,13 @@ button:focus-visible {
 }
 
 
-.settings-copy {
+.settings-copy,
+.device-copy {
   min-width: 0;
   flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .settings-label {
@@ -359,9 +363,9 @@ button:focus-visible {
 
 .settings-desc {
   margin: 0;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
-  line-height: 16px;
+  line-height: 18px;
   color: var(--text-muted);
 }
 
@@ -370,10 +374,11 @@ button:focus-visible {
 }
 
 .settings-section-label {
-  margin-bottom: 12px;
+  margin: 0 0 8px;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
+  color: var(--text);
 }
 
 .card-divider {
@@ -503,7 +508,7 @@ button:focus-visible {
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 50px;
+  min-height: 36px;
 }
 
 .device-icon {
@@ -539,11 +544,6 @@ button:focus-visible {
   transform: scale(1.11);
 }
 
-.device-copy {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding-top: 0;
-}
 
 .dropdown {
   position: relative;

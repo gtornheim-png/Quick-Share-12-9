@@ -7,8 +7,8 @@ const DURATION_MS = 10 * 60 * 1000;
 const DEVICE_NAME = "“Griffin’s EliteBook”";
 
 const DISCOVER_COPY = {
-  on: "Nearby discover is on",
-  off: "Nearby discover is off",
+  on: "Device discovery is on",
+  off: "Device discovery is off",
 };
 
 const VISIBILITY_COPY = {
@@ -24,7 +24,7 @@ const INCREASE_COPY = {
 const state = {
   discoverNearby: true,
   myVisibility: true,
-  hpPoly: "All HP devices",
+  hpPoly: "All HP & Poly devices",
   quickShare: "My Android devices",
   openDropdown: /** @type {null | "hp" | "qs"} */ (null),
   /** @type {number | null} */
