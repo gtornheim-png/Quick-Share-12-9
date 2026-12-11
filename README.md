@@ -30,6 +30,7 @@ Open [http://localhost:8080](http://localhost:8080). Settings is the default tab
 | Turn **My visibility** on | Turns on Discover if needed; reveals Increase visibility; enables dropdowns |
 | Turn **My visibility** off | Hides boost row; dropdowns show **No one** (disabled); last selections restore when turned back on |
 | Toggle **Enable NearSense** | Subtitle switches between “Device discovery is on/off”; turning it off also turns visibility off |
+| **Restricted** toggle (below Settings window) | Forces restricted Settings: Enable subtitle becomes “NearSense is restricted by your IT admin”; Enable toggle / My visibility / Supported devices dimmed and non-interactive; Quick Share row hidden |
 
 Initial Settings state: both toggles on, HP & Poly **All HP & Poly devices**, Quick Share **My Android devices**.
 

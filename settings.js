@@ -9,6 +9,7 @@ const DEVICE_NAME = "“Griffin’s EliteBook”";
 const DISCOVER_COPY = {
   on: "Device discovery is on",
   off: "Device discovery is off",
+  restricted: "NearSense is restricted by your IT admin",
 };
 
 const VISIBILITY_COPY = {
@@ -29,7 +30,12 @@ const state = {
   openDropdown: /** @type {null | "hp" | "qs"} */ (null),
   /** @type {number | null} */
   expiresAt: null,
+  itRestricted: false,
 };
+
+/** Snapshot restored when leaving IT-restricted mode. */
+/** @type {{ discoverNearby: boolean, myVisibility: boolean } | null } */
+let unrestrictedSnapshot = null;
 
 /** @type {ReturnType<typeof queryEls> | null} */
 let els = null;
@@ -41,6 +47,8 @@ function queryEls() {
   if (!root) throw new Error("Settings panel missing");
   return {
     root,
+    window: root.querySelector(".settings-window"),
+    itRestricted: root.querySelector("#toggle-it-restricted"),
     discover: root.querySelector("#toggle-discover"),
     discoverDesc: root.querySelector("#discover-desc"),
     visibility: root.querySelector("#toggle-visibility"),
@@ -110,13 +118,26 @@ function setToggle(el, on) {
   el.setAttribute("aria-checked", String(on));
 }
 
+function syncRestrictionChrome() {
+  if (!els?.window) return;
+  els.window.classList.toggle("is-restricted", state.itRestricted);
+  if (els.itRestricted) {
+    setToggle(els.itRestricted, state.itRestricted);
+  }
+  els.discover.disabled = state.itRestricted;
+  els.visibility.disabled = state.itRestricted;
+  els.enable.disabled = state.itRestricted;
+}
+
 function syncToggles() {
   setToggle(els.discover, state.discoverNearby);
   setToggle(els.visibility, state.myVisibility);
   if (els.discoverDesc) {
-    els.discoverDesc.textContent = state.discoverNearby
-      ? DISCOVER_COPY.on
-      : DISCOVER_COPY.off;
+    els.discoverDesc.textContent = state.itRestricted
+      ? DISCOVER_COPY.restricted
+      : state.discoverNearby
+        ? DISCOVER_COPY.on
+        : DISCOVER_COPY.off;
   }
 }
 
@@ -172,7 +193,7 @@ function syncVisibilitySection() {
 }
 
 function syncDropdowns() {
-  const enabled = state.myVisibility;
+  const enabled = state.myVisibility && !state.itRestricted;
 
   els.root.querySelectorAll(".dropdown").forEach((root) => {
     root.classList.toggle("is-disabled", !enabled);
@@ -181,7 +202,7 @@ function syncDropdowns() {
   els.hpTrigger.disabled = !enabled;
   els.qsTrigger.disabled = !enabled;
 
-  // Off → show “No one”; on → restore last active selections.
+  // Off / restricted → show “No one”; on → restore last active selections.
   els.hpValue.textContent = enabled ? state.hpPoly : "No one";
   els.qsValue.textContent = enabled ? state.quickShare : "No one";
 
@@ -226,7 +247,7 @@ function closeDropdowns() {
  * @param {"hp" | "qs"} id
  */
 function openDropdown(id) {
-  if (!state.myVisibility) return;
+  if (!state.myVisibility || state.itRestricted) return;
 
   const openingSame = state.openDropdown === id;
   closeDropdowns();
@@ -243,12 +264,43 @@ function openDropdown(id) {
 }
 
 function render() {
+  syncRestrictionChrome();
   syncToggles();
   syncVisibilitySection();
   syncDropdowns();
 }
 
+/**
+ * @param {boolean} restricted
+ */
+function setItRestricted(restricted) {
+  if (restricted === state.itRestricted) {
+    render();
+    return;
+  }
+
+  if (restricted) {
+    unrestrictedSnapshot = {
+      discoverNearby: state.discoverNearby,
+      myVisibility: state.myVisibility,
+    };
+    stopBoost();
+    state.discoverNearby = false;
+    state.myVisibility = false;
+    closeDropdowns();
+  } else if (unrestrictedSnapshot) {
+    state.discoverNearby = unrestrictedSnapshot.discoverNearby;
+    state.myVisibility = unrestrictedSnapshot.myVisibility;
+    unrestrictedSnapshot = null;
+  }
+
+  state.itRestricted = restricted;
+  render();
+}
+
 function onDiscoverToggle() {
+  if (state.itRestricted) return;
+
   const turningOff = state.discoverNearby;
   state.discoverNearby = !state.discoverNearby;
 
@@ -263,6 +315,8 @@ function onDiscoverToggle() {
 }
 
 function onVisibilityToggle() {
+  if (state.itRestricted) return;
+
   const turningOn = !state.myVisibility;
   state.myVisibility = turningOn;
 
@@ -278,7 +332,7 @@ function onVisibilityToggle() {
 }
 
 function onEnableClick() {
-  if (!state.myVisibility) return;
+  if (state.itRestricted || !state.myVisibility) return;
 
   if (isBoostActive()) {
     stopBoost();
@@ -310,7 +364,7 @@ function bindDropdown(id, trigger, menu) {
   menu.addEventListener("click", (e) => {
     e.stopPropagation();
     const opt = e.target.closest(".dropdown-option");
-    if (!opt || !state.myVisibility) return;
+    if (!opt || !state.myVisibility || state.itRestricted) return;
     selectOption(id, /** @type {string} */ (opt.dataset.value));
   });
 }
@@ -321,6 +375,12 @@ export function initSettings() {
   els.discover.addEventListener("click", onDiscoverToggle);
   els.visibility.addEventListener("click", onVisibilityToggle);
   els.enable.addEventListener("click", onEnableClick);
+
+  if (els.itRestricted) {
+    els.itRestricted.addEventListener("click", () => {
+      setItRestricted(!state.itRestricted);
+    });
+  }
 
   bindDropdown("hp", els.hpTrigger, els.hpMenu);
   bindDropdown("qs", els.qsTrigger, els.qsMenu);

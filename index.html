@@ -46,6 +46,7 @@
       <img class="desktop-wallpaper" src="./assets/wallpaper.jpg" alt="" />
     </div>
 
+    <div class="settings-stage">
     <main class="settings-window" role="dialog" aria-labelledby="settings-title">
       <aside class="sidebar">
         <div class="sidebar-header">
@@ -97,7 +98,7 @@
 
         <div class="content-body">
           <!-- Enable NearSense -->
-          <div class="settings-card settings-card--compact">
+          <div class="settings-card settings-card--compact" id="discover-card">
             <div class="settings-row">
               <div class="settings-copy">
                 <div class="settings-label">Enable NearSense</div>
@@ -234,9 +235,13 @@
               </div>
             </div>
 
-            <div class="card-divider device-divider" aria-hidden="true"></div>
+            <div
+              class="card-divider device-divider"
+              id="qs-divider"
+              aria-hidden="true"
+            ></div>
 
-            <div class="device-row">
+            <div class="device-row" id="qs-row">
               <div class="device-icon device-icon--qs" aria-hidden="true">
                 <img
                   src="./assets/icon-quickshare.png"
@@ -329,6 +334,22 @@
         </div>
       </section>
     </main>
+
+    <div class="restricted-control">
+      <span class="restricted-control-label" id="restricted-label">Restricted</span>
+      <button
+        type="button"
+        class="toggle"
+        id="toggle-it-restricted"
+        role="switch"
+        aria-checked="false"
+        aria-labelledby="restricted-label"
+      >
+        <span class="toggle-track"></span>
+        <span class="toggle-thumb"></span>
+      </button>
+    </div>
+    </div>
     </div>
 
     <div

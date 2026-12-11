@@ -99,6 +99,53 @@ body {
   border-color: rgba(255, 255, 255, 0.22);
 }
 
+/* IT admin restricted: dim Enable toggle + visibility/devices sections */
+.settings-window.is-restricted #toggle-discover {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.settings-window.is-restricted #visibility-card,
+.settings-window.is-restricted .settings-card--devices {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.settings-window.is-restricted #qs-divider,
+.settings-window.is-restricted #qs-row {
+  display: none;
+}
+
+/* Avoid stacking disabled-dropdown opacity under the section dim */
+.settings-window.is-restricted .dropdown.is-disabled {
+  opacity: 1;
+}
+
+.settings-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(100% - 32px, var(--window-w));
+}
+
+.restricted-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.restricted-control-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .proto-panel {
   position: relative;
   flex: 1 1 auto;
@@ -150,9 +197,9 @@ button:focus-visible {
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100% - 32px, var(--window-w));
-  height: min(100% - 32px, var(--window-h));
-  max-height: calc(100vh - 32px);
+  width: 100%;
+  height: var(--window-h);
+  max-height: calc(100vh - 88px);
   border-radius: 20px;
   overflow: hidden;
   background: var(--surface-60);
@@ -673,9 +720,13 @@ button:focus-visible {
 }
 
 @media (max-width: 860px) {
-  .settings-window {
+  .settings-stage {
     width: min(100% - 16px, var(--window-w));
-    height: min(100vh - 16px, var(--window-h));
+  }
+
+  .settings-window {
+    width: 100%;
+    height: min(100vh - 88px, var(--window-h));
   }
 
   .sidebar {
