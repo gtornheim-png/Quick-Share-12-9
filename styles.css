@@ -107,18 +107,7 @@ body {
 
 .settings-window.is-restricted #visibility-card,
 .settings-window.is-restricted .settings-card--devices {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.settings-window.is-restricted #qs-divider,
-.settings-window.is-restricted #qs-row {
   display: none;
-}
-
-/* Avoid stacking disabled-dropdown opacity under the section dim */
-.settings-window.is-restricted .dropdown.is-disabled {
-  opacity: 1;
 }
 
 .settings-stage {
