@@ -302,30 +302,16 @@ function setItRestricted(restricted) {
 function onDiscoverToggle() {
   if (state.itRestricted) return;
 
-  const turningOff = state.discoverNearby;
   state.discoverNearby = !state.discoverNearby;
-
-  // When both are on, turning Discover off also turns My visibility off.
-  if (turningOff && state.myVisibility) {
-    state.myVisibility = false;
-    render();
-    return;
-  }
-
   syncToggles();
 }
 
 function onVisibilityToggle() {
   if (state.itRestricted) return;
 
-  const turningOn = !state.myVisibility;
-  state.myVisibility = turningOn;
+  state.myVisibility = !state.myVisibility;
 
-  if (turningOn && !state.discoverNearby) {
-    state.discoverNearby = true;
-  }
-
-  if (!turningOn) {
+  if (!state.myVisibility) {
     stopBoost();
   }
 
