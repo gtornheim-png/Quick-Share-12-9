@@ -7,10 +7,10 @@ const DURATION_MS = 10 * 60 * 1000;
 const DEVICE_NAME = "“Griffin’s EliteBook”";
 
 const DISCOVER_COPY = {
-  on: "Discoverable devices are visible",
-  off: "Discoverable devices are not visible",
+  on: "Sending files to supported devices is on",
+  off: "Sending files to supported devices is off",
   restricted:
-    "Discoverable devices are not visible. NearSense is restricted by your IT admin.",
+    "Sending files to supported devices is off. NearSense is restricted by your IT admin.",
 };
 
 const VISIBILITY_COPY = {
