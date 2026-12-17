@@ -41,7 +41,7 @@
           aria-controls="panel-sharefile"
           id="tab-sharefile"
         >
-          Share file
+          Share file modal
         </button>
       </nav>
     </header>
@@ -451,26 +451,68 @@
       hidden
     >
       <div class="share-stage">
-        <section class="ns-treatment" aria-label="Share file modal" id="share-treatment">
-          <div class="ns-panel-scale" id="share-panel-scale">
-            <img
-              class="ns-bg"
-              id="share-bg"
-              src="./assets/share-modal-bg-on.png"
-              width="660"
-              height="500"
-              alt=""
-              draggable="false"
-            />
-            <button
-              type="button"
-              class="share-enable-hit"
-              id="share-enable-hit"
-              aria-label="Enable sending files"
-              hidden
-            ></button>
-          </div>
-        </section>
+        <div class="share-compare">
+          <section class="share-settings" aria-label="NearSense Settings" id="share-settings">
+            <div class="share-settings-scale" id="share-settings-scale">
+              <img
+                class="share-settings-bg"
+                id="share-settings-bg"
+                src="./assets/share-settings-bg-on.png"
+                width="900"
+                height="680"
+                alt=""
+                draggable="false"
+              />
+              <button
+                type="button"
+                class="toggle share-settings-toggle"
+                id="share-settings-toggle"
+                role="switch"
+                aria-checked="true"
+                aria-label="Enable sending files"
+              >
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </button>
+              <button
+                type="button"
+                class="share-visibility-hit"
+                id="share-visibility-hit"
+                aria-label="My visibility"
+                aria-describedby="share-visibility-tip"
+              ></button>
+              <div
+                class="share-tooltip"
+                id="share-visibility-tip"
+                role="tooltip"
+                hidden
+              >
+                This toggle isn’t relevant for this flow.
+              </div>
+            </div>
+          </section>
+
+          <section class="ns-treatment" aria-label="Share file modal" id="share-treatment">
+            <div class="ns-panel-scale" id="share-panel-scale">
+              <img
+                class="ns-bg"
+                id="share-bg"
+                src="./assets/share-modal-bg-on.png"
+                width="660"
+                height="500"
+                alt=""
+                draggable="false"
+              />
+              <button
+                type="button"
+                class="share-enable-hit"
+                id="share-enable-hit"
+                aria-label="Enable sending files"
+                hidden
+              ></button>
+            </div>
+          </section>
+        </div>
 
         <div class="share-controls" aria-label="Enable sending files states">
           <div class="share-state-pills" role="group" aria-label="Toggle state">
