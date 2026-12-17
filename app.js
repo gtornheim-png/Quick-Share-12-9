@@ -1,8 +1,9 @@
 import { initSettings } from "./settings.js";
 import { initNearSense, onNearSenseActivate } from "./nearsense.js";
+import { initShareFile } from "./sharefile.js";
 
 /**
- * @param {"settings" | "nearsense"} tabId
+ * @param {"settings" | "nearsense" | "sharefile"} tabId
  */
 function setActiveTab(tabId) {
   document.querySelectorAll(".proto-tab").forEach((btn) => {
@@ -25,7 +26,9 @@ function setActiveTab(tabId) {
 function initTabs() {
   document.querySelectorAll(".proto-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      setActiveTab(/** @type {"settings" | "nearsense"} */ (btn.dataset.tab));
+      setActiveTab(
+        /** @type {"settings" | "nearsense" | "sharefile"} */ (btn.dataset.tab)
+      );
     });
   });
 }
@@ -34,3 +37,4 @@ initTabs();
 setActiveTab("settings");
 initSettings();
 initNearSense();
+initShareFile();

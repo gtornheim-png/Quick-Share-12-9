@@ -32,6 +32,17 @@
         >
           NearSense
         </button>
+        <button
+          type="button"
+          class="proto-tab"
+          role="tab"
+          data-tab="sharefile"
+          aria-selected="false"
+          aria-controls="panel-sharefile"
+          id="tab-sharefile"
+        >
+          Share file
+        </button>
       </nav>
     </header>
 
@@ -429,6 +440,67 @@
           </div>
         </div>
       </section>
+    </div>
+
+    <div
+      class="proto-panel"
+      id="panel-sharefile"
+      data-panel="sharefile"
+      role="tabpanel"
+      aria-labelledby="tab-sharefile"
+      hidden
+    >
+      <div class="share-stage">
+        <section class="ns-treatment" aria-label="Share file modal" id="share-treatment">
+          <div class="ns-panel-scale" id="share-panel-scale">
+            <img
+              class="ns-bg"
+              id="share-bg"
+              src="./assets/share-modal-bg-on.png"
+              width="660"
+              height="500"
+              alt=""
+              draggable="false"
+            />
+            <button
+              type="button"
+              class="share-enable-hit"
+              id="share-enable-hit"
+              aria-label="Enable sending files"
+              hidden
+            ></button>
+          </div>
+        </section>
+
+        <div class="share-controls" aria-label="Enable sending files states">
+          <div class="share-state-pills" role="group" aria-label="Toggle state">
+            <button
+              type="button"
+              class="share-state-pill is-active"
+              data-share-state="on"
+              aria-pressed="true"
+            >
+              On
+            </button>
+            <button
+              type="button"
+              class="share-state-pill"
+              data-share-state="off"
+              aria-pressed="false"
+            >
+              Off
+            </button>
+            <button
+              type="button"
+              class="share-state-pill"
+              data-share-state="restricted"
+              aria-pressed="false"
+            >
+              Restricted
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script type="module" src="./app.js"></script>

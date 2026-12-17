@@ -793,6 +793,78 @@ button:focus-visible {
   }
 }
 
+/* —— Share file tab —— */
+.share-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(100% - 32px, 660px);
+}
+
+.share-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-state-pills {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.share-state-pill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.share-state-pill:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.share-state-pill.is-active {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Hit target over “Enable sending files” on the Off modal (660×500 space) */
+.share-enable-hit {
+  position: absolute;
+  left: 229px;
+  top: 222px;
+  z-index: 5;
+  width: 328px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.share-enable-hit:focus-visible {
+  outline: 2px solid rgba(2, 74, 216, 0.75);
+  outline-offset: 2px;
+}
+
 /* —— NearSense treatment (static UI + overlaid menu) —— */
 .ns-treatment {
   position: relative;
