@@ -369,6 +369,11 @@ button:focus-visible {
   width: 100%;
 }
 
+/* On state (no subtitle): vertically center title with the toggle */
+#discover-card .settings-row:has(#discover-desc[hidden]) {
+  align-items: center;
+}
+
 .settings-row--increase {
   align-items: center;
   gap: 16px;

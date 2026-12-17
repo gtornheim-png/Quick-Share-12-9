@@ -6,11 +6,12 @@
 const DURATION_MS = 10 * 60 * 1000;
 const DEVICE_NAME = "“Griffin’s EliteBook”";
 
+const DISCOVER_LABEL = "Send files to supported devices";
+
 const DISCOVER_COPY = {
-  on: "Sending files to supported devices is on",
-  off: "Sending files to supported devices is off",
-  restricted:
-    "Sending files to supported devices is off. NearSense is restricted by your IT admin.",
+  on: "",
+  off: "",
+  restricted: "NearSense is restricted by your IT admin.",
 };
 
 const VISIBILITY_COPY = {
@@ -51,6 +52,7 @@ function queryEls() {
     window: root.querySelector(".settings-window"),
     itRestricted: root.querySelector("#toggle-it-restricted"),
     discover: root.querySelector("#toggle-discover"),
+    discoverLabel: root.querySelector("#discover-label"),
     discoverDesc: root.querySelector("#discover-desc"),
     visibility: root.querySelector("#toggle-visibility"),
     visibilityDesc: root.querySelector("#visibility-desc"),
@@ -133,12 +135,20 @@ function syncRestrictionChrome() {
 function syncToggles() {
   setToggle(els.discover, state.discoverNearby);
   setToggle(els.visibility, state.myVisibility);
+  if (els.discoverLabel) {
+    els.discoverLabel.textContent = DISCOVER_LABEL;
+  }
+  if (els.discover) {
+    els.discover.setAttribute("aria-label", DISCOVER_LABEL);
+  }
   if (els.discoverDesc) {
-    els.discoverDesc.textContent = state.itRestricted
+    const copy = state.itRestricted
       ? DISCOVER_COPY.restricted
       : state.discoverNearby
         ? DISCOVER_COPY.on
         : DISCOVER_COPY.off;
+    els.discoverDesc.textContent = copy;
+    els.discoverDesc.hidden = !copy;
   }
 }
 

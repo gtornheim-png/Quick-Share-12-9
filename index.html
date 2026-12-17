@@ -108,14 +108,14 @@
         </header>
 
         <div class="content-body">
-          <!-- Enable sending files -->
+          <!-- Send files to supported devices -->
           <div class="settings-card settings-card--compact" id="discover-card">
             <div class="settings-row">
               <div class="settings-copy">
-                <div class="settings-label">Enable sending files</div>
-                <p class="settings-desc" id="discover-desc">
-                  Sending files to supported devices is on
-                </p>
+                <div class="settings-label" id="discover-label">
+                  Send files to supported devices
+                </div>
+                <p class="settings-desc" id="discover-desc" hidden></p>
               </div>
               <button
                 type="button"
@@ -123,7 +123,7 @@
                 id="toggle-discover"
                 role="switch"
                 aria-checked="true"
-                aria-label="Enable sending files"
+                aria-label="Send files to supported devices"
               >
                 <span class="toggle-track"></span>
                 <span class="toggle-thumb"></span>
